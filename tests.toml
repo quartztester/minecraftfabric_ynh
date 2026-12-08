@@ -15,4 +15,4 @@ test_format = 1.0
 
     # Last released tag before the current 26.2~ynh4 (26.3~ynh1 predates it;
     # the package version rolled back with the Minecraft version).
-    test_upgrade_from.c2a516b.test.name = "26.3~ynh1"
+    test_upgrade_from.c2a516b.name = "26.3~ynh1"
