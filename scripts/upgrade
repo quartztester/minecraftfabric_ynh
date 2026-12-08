@@ -1,7 +1,13 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
 source /usr/share/yunohost/helpers
 
-# NB: $data_dir/$install_dir come from app settings — never hardcode.
+# $data_dir/$install_dir come from app settings — never hardcode.
 
 ram_mb="${ram_mb:-3072}"
 
@@ -59,5 +65,9 @@ chown -R "$app:$app" "$data_dir" 2>/dev/null || true
 systemctl daemon-reload
 ynh_systemctl --service="$app" --action=restart --log_path=systemd --wait_until="Done \(" --timeout=600 || \
     ynh_print_warn "Server did not report 'Done' within 10 min — check: journalctl -u $app"
+
+#=================================================
+# END OF SCRIPT
+#=================================================
 
 ynh_script_progression "Upgrade complete. To change Minecraft version, install mods, or tune heap: edit files in $data_dir / the ram_mb setting, then systemctl restart $app"

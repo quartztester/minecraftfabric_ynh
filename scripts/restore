@@ -1,4 +1,11 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+# Keep this path for calling _common.sh inside the execution's context of backup and restore scripts
+source ../settings/scripts/_common.sh
 source /usr/share/yunohost/helpers
 
 ynh_script_progression "Restoring systemd unit..."
@@ -35,7 +42,12 @@ fi
 
 ynh_script_progression "Restarting the server..."
 systemctl daemon-reload
-# The unit file was restored by path, but the boot-time enable symlink is
-# not part of it — without this the server would not start after a reboot.
+# The enable symlink is not part of the unit file; reboot would skip the server.
 systemctl enable "$app" >/dev/null 2>&1 || true
 systemctl restart "$app" || true
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Restore of $app completed"

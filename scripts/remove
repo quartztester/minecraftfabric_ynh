@@ -1,4 +1,10 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
 source /usr/share/yunohost/helpers
 
 ynh_script_progression "Stopping the Minecraft server..."
@@ -25,4 +31,10 @@ ynh_safe_rm "$data_dir"
 ynh_script_progression "Removing runtime (JRE, Fabric installer)..."
 ynh_safe_rm "$install_dir"
 
-# (game/voice ports are closed by the ports resource deprovision)
+# Game/voice ports are closed by the ports resource deprovision.
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Removal of $app completed"

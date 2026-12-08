@@ -1,6 +1,4 @@
-# Admin notes
-
-## First steps after install
+### First steps after install
 
 1. Forward **TCP+UDP __PORT__** (game) and **UDP __PORT_VOICE__** (voice
    chat, if the mod is installed) on your router to this server — behind
@@ -9,7 +7,7 @@
 3. Ops on the data itself (versions, mods, whitelist) happen in
    `__DATA_DIR__`, not in the admin UI.
 
-## Ports
+### Ports
 
 | purpose | port | notes |
 |---------|------|-------|
@@ -18,7 +16,7 @@
 | BlueMap web server | `__PORT_WEB__` | loopback only; exposed via nginx on `bluemap_domain` |
 | Voxeldash dashboard | `__PORT_DASH__` | loopback only; exposed via nginx on the app domain |
 
-## Routine settings
+### Routine settings
 
 | want | how |
 |------|-----|
@@ -29,7 +27,7 @@
 | add a mod | drop jar into `__DATA_DIR__/mods/`, restart |
 | upgrade MC version | `yunohost app upgrade __APP__ -u <dir>` after bumping `minecraft_version` — only on a **backed-up** world; major version jumps mutate the world irreversibly |
 
-## Data & identity
+### Data & identity
 
 Everything is in `__DATA_DIR__`: worlds (`world*`), `mods/`, `config/`
 (Voxeldash DB lives in `config/voxeldash/`), `bluemap/` (map tiles +
@@ -40,7 +38,7 @@ Nextcloud/ownCloud client — that is the whole reason this package exists.
 App upgrades re-provision the JRE/launcher only; your data and mods are
 never rewritten.
 
-## Troubleshooting
+### Troubleshooting
 
 | symptom | cause & fix |
 |---------|-------------|

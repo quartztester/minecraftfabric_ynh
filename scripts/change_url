@@ -1,4 +1,10 @@
 #!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
 source /usr/share/yunohost/helpers
 
 if [ "$path" != "/" ]; then
@@ -13,5 +19,9 @@ ynh_app_setting_set --key=domain --value="$domain"
 ynh_app_setting_set --key=path --value="$path"
 
 ynh_config_add_nginx
+
+#=================================================
+# END OF SCRIPT
+#=================================================
 
 ynh_script_progression "Done. Dashboard: https://$domain$path (game server itself is unaffected — same IP:port)."
